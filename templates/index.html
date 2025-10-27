@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fast Budget - Dashboard</title>
+    <link
+      rel="icon"
+      href="https://img.icons8.com/color/48/budget.png"
+      type="image/png"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-light: linear-gradient(to right, #e8f0ff, #f4f7f9);
+        --bg-dark: #1f1f1f;
+        --text-light: #333;
+        --text-dark: #f0f0f0;
+        --card-bg-light: rgba(255, 255, 255, 0.95);
+        --card-bg-dark: #2c2c2c;
+        --card-shadow: rgba(0, 0, 0, 0.1);
+      }
+
+      html[data-theme="light"] body {
+        background: var(--bg-light);
+        color: var(--text-light);
+      }
+
+      html[data-theme="dark"] body {
+        background: var(--bg-dark);
+        color: var(--text-dark);
+      }
+
+      body {
+        display: flex;
+        min-height: 100vh;
+        font-family: "Inter", sans-serif;
+        transition: background 0.3s, color 0.3s;
+      }
+
+      .sidebar {
+        width: 280px;
+        background: linear-gradient(180deg, #1a1f3a 0%, #2d3561 100%);
+        color: white;
+        padding: 0;
+        text-align: left;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+        overflow-y: auto;
+        position: fixed;
+        height: 100vh;
+        left: 0;
+        top: 0;
+      }
+
+      .sidebar-header {
+        padding: 30px 20px;
+        text-align: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-bottom: 3px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .sidebar .logo {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 12px;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      .sidebar h4 {
+        font-weight: 700;
+        margin: 0;
+        font-size: 1.3rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .sidebar-nav {
+        padding: 20px 0;
+      }
+
+      .nav-section {
+        margin-bottom: 25px;
+        padding: 0 15px;
+      }
+
+      .nav-section-title {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.5);
+        font-weight: 600;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+        padding-left: 10px;
+      }
+
+      .sidebar a {
+        display: flex;
+        align-items: center;
+        padding: 12px 15px;
+        color: rgba(255, 255, 255, 0.85);
+        text-decoration: none;
+        margin-bottom: 5px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .sidebar a::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 3px;
+        background: linear-gradient(180deg, #667eea, #764ba2);
+        transform: scaleY(0);
+        transition: transform 0.3s ease;
+      }
+
+      .sidebar a:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        transform: translateX(5px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      .sidebar a:hover::before {
+        transform: scaleY(1);
+      }
+
+      .sidebar a.active {
+        background: linear-gradient(
+          135deg,
+          rgba(102, 126, 234, 0.3),
+          rgba(118, 75, 162, 0.3)
+        );
+        color: white;
+        border-left: 3px solid #667eea;
+      }
+
+      .sidebar a i {
+        margin-right: 12px;
+        width: 20px;
+        text-align: center;
+        font-size: 16px;
+      }
+
+      .sidebar hr {
+        border-color: rgba(255, 255, 255, 0.1);
+        margin: 15px 15px;
+      }
+
+      .sidebar-footer {
+        padding: 20px;
+        margin-top: auto;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(0, 0, 0, 0.2);
+      }
+
+      .sidebar-footer p {
+        margin: 0;
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.5);
+        text-align: center;
+      }
+
+      /* User Profile Section */
+      .user-profile {
+        padding: 15px 20px;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+        margin: 15px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .user-profile:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .user-avatar {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      .user-info h6 {
+        margin: 0;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: white;
+      }
+
+      .user-info p {
+        margin: 0;
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      /* Sidebar Search */
+      .sidebar-search {
+        padding: 15px;
+        margin-bottom: 10px;
+      }
+
+      .sidebar-search input {
+        width: 100%;
+        padding: 10px 15px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        font-size: 14px;
+        transition: all 0.3s ease;
+      }
+
+      .sidebar-search input::placeholder {
+        color: rgba(255, 255, 255, 0.5);
+      }
+
+      .sidebar-search input:focus {
+        outline: none;
+        border-color: rgba(255, 255, 255, 0.4);
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      /* Quick Stats in Sidebar */
+      .quick-stats {
+        padding: 15px;
+        margin: 15px;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 10px;
+      }
+
+      .quick-stats-title {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.5);
+        font-weight: 600;
+        margin-bottom: 10px;
+      }
+
+      .stat-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+      }
+
+      .stat-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .stat-label {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .stat-value {
+        color: white;
+        font-weight: 600;
+      }
+
+      .stat-value.positive {
+        color: #43e97b;
+      }
+
+      .stat-value.negative {
+        color: #f093fb;
+      }
+
+      /* Badge for notifications */
+      .sidebar a .badge {
+        margin-left: auto;
+        background: #f093fb;
+        color: white;
+        font-size: 0.7rem;
+        padding: 2px 6px;
+        border-radius: 10px;
+        font-weight: 600;
+      }
+
+      .content {
+        flex: 1;
+        padding: 30px;
+        margin-left: 280px;
+        transition: margin-left 0.3s ease;
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+      }
+
+      .header h2 {
+        font-weight: 700;
+      }
+
+      .header span {
+        font-weight: 600;
+        color: #007bff;
+      }
+
+      .toggle-theme {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .charts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 25px;
+      }
+
+      .chart-card {
+        flex: 1 1 calc(33% - 20px);
+        background: var(--card-bg-light);
+        border-radius: 15px;
+        box-shadow: 0 8px 20px var(--card-shadow);
+        padding: 25px;
+        text-align: center;
+        transition: transform 0.3s, background 0.3s;
+      }
+
+      html[data-theme="dark"] .chart-card {
+        background: var(--card-bg-dark);
+      }
+
+      .chart-card:hover {
+        transform: translateY(-8px);
+      }
+
+      .chart-card h5 {
+        font-weight: 600;
+        color: #007bff;
+        margin-bottom: 15px;
+      }
+
+      .chart-card img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+
+      @media (max-width: 992px) {
+        .chart-card {
+          flex: 1 1 100%;
+        }
+
+        .sidebar {
+          transform: translateX(-100%);
+          z-index: 1000;
+        }
+
+        .sidebar.active {
+          transform: translateX(0);
+        }
+
+        .content {
+          margin-left: 0;
+        }
+
+        .mobile-menu-btn {
+          display: block !important;
+        }
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 1001;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 15px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .mobile-menu-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+      }
+
+      .sidebar-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+      }
+
+      .sidebar-overlay.active {
+        display: block;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Mobile Menu Button -->
+    <button class="mobile-menu-btn" onclick="toggleSidebar()">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <img
+          src="https://img.icons8.com/color/96/budget.png"
+          alt="Budget Dekho Logo"
+          class="logo"
+        />
+        <h4>💰 Budget Dekho</h4>
+      </div>
+
+      <!-- User Profile Section -->
+      <div class="user-profile">
+        <div class="user-avatar">
+          <i class="fas fa-user"></i>
+        </div>
+        <div class="user-info">
+          <h6>Rohan Chougule</h6>
+          <p>Free Account</p>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="sidebar-search">
+        <input
+          type="text"
+          placeholder="🔍 Search menu..."
+          id="sidebarSearch"
+          onkeyup="filterMenu()"
+        />
+      </div>
+
+      <div class="sidebar-nav" id="sidebarNav">
+        <!-- Main Navigation -->
+        <div class="nav-section">
+          <div class="nav-section-title">Main Menu</div>
+          <a href="{{ url_for('homepage') }}" class="active">
+            <i class="fas fa-home"></i>
+            <span>Dashboard</span>
+          </a>
+          <a href="{{ url_for('transaction') }}">
+            <i class="fas fa-receipt"></i>
+            <span>Transactions</span>
+            <span class="badge"
+              >{{ stats.total_transactions if stats else 0 }}</span
+            >
+          </a>
+          <a href="{{ url_for('analytics') }}">
+            <i class="fas fa-chart-line"></i>
+            <span>Analytics</span>
+          </a>
+          <a href="{{ url_for('budget_page') }}">
+            <i class="fas fa-wallet"></i>
+            <span>Budget Manager</span>
+          </a>
+        </div>
+
+        <hr />
+
+        <!-- Planning & Tracking -->
+        <div class="nav-section">
+          <div class="nav-section-title">Planning</div>
+          <a href="#">
+            <i class="fas fa-calendar-check"></i>
+            <span>Scheduled</span>
+          </a>
+          <a href="#">
+            <i class="fas fa-calendar-alt"></i>
+            <span>Calendar</span>
+          </a>
+          <a href="#">
+            <i class="fas fa-redo-alt"></i>
+            <span>Recurring</span>
+          </a>
+        </div>
+
+        <hr />
+
+        <!-- Accounts & Cards -->
+        <div class="nav-section">
+          <div class="nav-section-title">Accounts</div>
+          <a href="#">
+            <i class="fas fa-university"></i>
+            <span>Bank Accounts</span>
+          </a>
+          <a href="#">
+            <i class="fas fa-credit-card"></i>
+            <span>Credit Cards</span>
+          </a>
+          <a href="#">
+            <i class="fas fa-money-bill-wave"></i>
+            <span>Cash</span>
+          </a>
+        </div>
+
+        <hr />
+
+        <!-- Data Management -->
+        <div class="nav-section">
+          <div class="nav-section-title">Data</div>
+          <a href="{{ url_for('export_data') }}">
+            <i class="fas fa-file-export"></i>
+            <span>Export Data</span>
+          </a>
+          <a href="#">
+            <i class="fas fa-file-import"></i>
+            <span>Import Data</span>
+          </a>
+          <a href="#">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <span>Backup</span>
+          </a>
+        </div>
+
+        <hr />
+
+        <!-- Settings -->
+        <div class="nav-section">
+          <div class="nav-section-title">Preferences</div>
+          <a href="#">
+            <i class="fas fa-cog"></i>
+            <span>Settings</span>
+          </a>
+          <a href="#">
+            <i class="fas fa-bell"></i>
+            <span>Notifications</span>
+          </a>
+          <a href="#">
+            <i class="fas fa-question-circle"></i>
+            <span>Help & Support</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="quick-stats">
+        <div class="quick-stats-title">Quick Overview</div>
+        <div class="stat-item">
+          <span class="stat-label">💰 Total Spent</span>
+          <span class="stat-value negative"
+            >₹{{ "%.2f"|format(stats.total_spent if stats else 0) }}</span
+          >
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">💳 Budget Left</span>
+          <span class="stat-value positive"
+            >₹{{ "%.2f"|format(stats.balance if stats else 0) }}</span
+          >
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">📊 Transactions</span>
+          <span class="stat-value"
+            >{{ stats.total_transactions if stats else 0 }}</span
+          >
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <p>© 2025 Budget Dekho</p>
+        <p style="margin-top: 5px">Version 2.0</p>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- Flash Messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %}
+      <div
+        class="flash-messages"
+        style="
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          z-index: 9999;
+          max-width: 400px;
+        "
+      >
+        {% for category, message in messages %}
+        <div
+          class="alert alert-{{ category }} alert-dismissible fade show"
+          role="alert"
+        >
+          {{ message }}
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+          ></button>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %} {% endwith %}
+
+      <div class="header">
+        <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+        <div class="toggle-theme">
+          <label class="form-check-label" for="themeSwitch">Dark Mode</label>
+          <input class="form-check-input" type="checkbox" id="themeSwitch" />
+        </div>
+      </div>
+
+      <div class="row mb-4">
+        <div class="col-md-3 col-sm-6 mb-3">
+          <div
+            class="stat-card"
+            style="
+              background: linear-gradient(135deg, #667eea, #764ba2);
+              color: white;
+              padding: 20px;
+              border-radius: 12px;
+            "
+          >
+            <h5 style="color: white; opacity: 0.9; font-size: 0.9rem">
+              Total Spent
+            </h5>
+            <h3 style="color: white">
+              ₹{{ "%.2f"|format(stats.total_spent if stats else total_balance)
+              }}
+            </h3>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3">
+          <div
+            class="stat-card"
+            style="
+              background: linear-gradient(135deg, #4facfe, #00f2fe);
+              color: white;
+              padding: 20px;
+              border-radius: 12px;
+            "
+          >
+            <h5 style="color: white; opacity: 0.9; font-size: 0.9rem">
+              Budget
+            </h5>
+            <h3 style="color: white">
+              ₹{{ "%.2f"|format(stats.budget if stats else 0) }}
+            </h3>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3">
+          <div
+            class="stat-card"
+            style="
+              background: linear-gradient(135deg, #43e97b, #38f9d7);
+              color: white;
+              padding: 20px;
+              border-radius: 12px;
+            "
+          >
+            <h5 style="color: white; opacity: 0.9; font-size: 0.9rem">
+              Balance
+            </h5>
+            <h3 style="color: white">
+              ₹{{ "%.2f"|format(stats.balance if stats else 0) }}
+            </h3>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-3">
+          <div
+            class="stat-card"
+            style="
+              background: linear-gradient(135deg, #fa709a, #fee140);
+              color: white;
+              padding: 20px;
+              border-radius: 12px;
+            "
+          >
+            <h5 style="color: white; opacity: 0.9; font-size: 0.9rem">
+              Transactions
+            </h5>
+            <h3 style="color: white">
+              {{ stats.total_transactions if stats else 0 }}
+            </h3>
+          </div>
+        </div>
+      </div>
+
+      <span class="fs-5" style="display: none"
+        >Total purchase: <strong>₹{{ total_balance }}</strong></span
+      >
+
+      <div class="charts mt-4">
+        <div class="chart-card">
+          <h5><i class="fas fa-chart-pie"></i> Expenses by Category</h5>
+          <button
+            class="btn p-0 border-0"
+            data-bs-toggle="modal"
+            data-bs-target="#modalDonut"
+          >
+            <img
+              src="{{ url_for('static', filename='images/donut.png') }}"
+              alt="Donut Chart"
+            />
+          </button>
+        </div>
+
+        <div class="chart-card">
+          <h5><i class="fas fa-chart-line"></i> Cumulative Spending</h5>
+          <button
+            class="btn p-0 border-0"
+            data-bs-toggle="modal"
+            data-bs-target="#modalLine"
+          >
+            <img
+              src="{{ url_for('static', filename='images/line.png') }}"
+              alt="Line Chart"
+            />
+          </button>
+        </div>
+
+        <div class="chart-card">
+          <h5><i class="fas fa-calendar-day"></i> Last 7 Days Spending</h5>
+          <button
+            class="btn p-0 border-0"
+            data-bs-toggle="modal"
+            data-bs-target="#modalBar"
+          >
+            <img
+              src="{{ url_for('static', filename='images/bar.png') }}"
+              alt="Bar Chart"
+            />
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chart Modals -->
+    <div class="modal fade" id="modalDonut" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-body p-0">
+            <img
+              src="{{ url_for('static', filename='images/donut.png') }}"
+              class="img-fluid w-100 rounded"
+              alt="Donut Chart"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalLine" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-body p-0">
+            <img
+              src="{{ url_for('static', filename='images/line.png') }}"
+              class="img-fluid w-100 rounded"
+              alt="Line Chart"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="modalBar" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-body p-0">
+            <img
+              src="{{ url_for('static', filename='images/bar.png') }}"
+              class="img-fluid w-100 rounded"
+              alt="Bar Chart"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Theme Toggle
+      const switchTheme = document.getElementById("themeSwitch");
+      const htmlTag = document.documentElement;
+
+      // Load saved preference
+      if (localStorage.getItem("theme") === "dark") {
+        htmlTag.setAttribute("data-theme", "dark");
+        switchTheme.checked = true;
+      }
+
+      switchTheme.addEventListener("change", () => {
+        if (switchTheme.checked) {
+          htmlTag.setAttribute("data-theme", "dark");
+          localStorage.setItem("theme", "dark");
+        } else {
+          htmlTag.setAttribute("data-theme", "light");
+          localStorage.setItem("theme", "light");
+        }
+      });
+
+      // Mobile Sidebar Toggle
+      function toggleSidebar() {
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.querySelector(".sidebar-overlay");
+
+        sidebar.classList.toggle("active");
+        overlay.classList.toggle("active");
+      }
+
+      // Active link highlighting
+      const currentLocation = location.pathname;
+      const menuItems = document.querySelectorAll(".sidebar a");
+
+      menuItems.forEach((item) => {
+        if (item.getAttribute("href") === currentLocation) {
+          item.classList.add("active");
+        } else {
+          item.classList.remove("active");
+        }
+      });
+
+      // Close sidebar when clicking a link on mobile
+      if (window.innerWidth <= 992) {
+        menuItems.forEach((item) => {
+          item.addEventListener("click", () => {
+            toggleSidebar();
+          });
+        });
+      }
+
+      // Sidebar Menu Filter
+      function filterMenu() {
+        const searchInput = document.getElementById("sidebarSearch");
+        const filter = searchInput.value.toLowerCase();
+        const navSections = document.querySelectorAll(".nav-section");
+
+        navSections.forEach((section) => {
+          const links = section.querySelectorAll("a");
+          let hasVisibleLink = false;
+
+          links.forEach((link) => {
+            const text = link.textContent.toLowerCase();
+            if (text.includes(filter)) {
+              link.style.display = "flex";
+              hasVisibleLink = true;
+            } else {
+              link.style.display = "none";
+            }
+          });
+
+          // Show/hide section title and hr based on visible links
+          const title = section.querySelector(".nav-section-title");
+          if (title) {
+            title.style.display = hasVisibleLink ? "block" : "none";
+          }
+        });
+
+        // Handle hr elements
+        const hrs = document.querySelectorAll(".sidebar hr");
+        hrs.forEach((hr) => {
+          if (filter === "") {
+            hr.style.display = "block";
+          } else {
+            hr.style.display = "none";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
