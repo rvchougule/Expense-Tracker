@@ -258,7 +258,7 @@ This project is open source and available under the MIT License.
 
 **Rohan Chougule**
 
-- GitHub: [@Lamkhadevishal](https://github.com/Lamkhadevishal)
+- GitHub: [@rvchougule](https://github.com/rvchougule/)
 
 ## 🙏 Acknowledgments
 
